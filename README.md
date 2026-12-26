@@ -22,6 +22,7 @@ Package: `lottery.v1`
 | `Analyze` | `AnalyzeRequest` | `AnalyzeResponse` | `POST /api/generate/analyze` | Evaluates user-selected numbers against historical winning draws. |
 | `ScoreForm` | `ScoreFormRequest` | `ScoreFormResponse` | `POST /api/score/form` | Computes an absolute pair-heat index for a form (100 = random historical expectation). |
 | `Simulate` | `SimulateRequest` | `SimulateResponse` | `POST /api/generate/simulate` | Backtests a user's ticket against historical draws, reporting per-draw and total ticket cost vs. prizes won. |
+| `GetLatestDraw` | `GetLatestDrawRequest` | `GetLatestDrawResponse` | `GET /api/generate/latest-draw` | Returns the newest draw in the archive: its number, date, winning numbers and strong number. |
 
 All `POST` endpoints use `body: "*"` (the entire JSON request body maps to the request message).
 
@@ -142,6 +143,21 @@ The absolute heat index plus its raw components.
 | `expected_pair_hits` | `double` | `draws × C(len(form),2) × C(6,2) / C(MaxNumber,2)`. |
 | `draws` | `int32` | Number of draws in the archive window. |
 | `pair_count` | `int32` | C(len(form), 2) — number of pairs the score averages over. |
+
+### `GetLatestDrawRequest`
+
+Empty request for the newest draw. No fields.
+
+### `GetLatestDrawResponse`
+
+One historical draw with its winning numbers.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `draw_number` | `int32` | The draw's number. |
+| `draw_date` | `google.protobuf.Timestamp` | Calendar date of the draw, at midnight UTC. |
+| `numbers` | `repeated int32` | The six regular winning numbers. |
+| `strong` | `int32` | The winning strong number. |
 
 ### `HealthCheckRequest`
 Empty request for the health check. No fields.
