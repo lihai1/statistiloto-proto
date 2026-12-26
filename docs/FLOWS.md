@@ -46,6 +46,7 @@ flowchart LR
 | `GetStatistics` | BFF → Go | Frequent pairs/groups |
 | `Analyze` | BFF → Go | Evaluate user form vs. history |
 | `ScoreForm` | BFF → Go | Absolute pair-heat score for a form |
+| `GetLatestDraw` | BFF, agent → Go | Newest draw in the archive |
 
 ## 3. REST Gateway Flow
 
@@ -68,3 +69,4 @@ flowchart LR
 | `POST` | `/api/generate/analyze` | `Analyze` | `*` |
 | `POST` | `/api/score/form` | `ScoreForm` | `*` |
 | `POST` | `/api/generate/simulate` | `Simulate` | `*` |
+| `GET` | `/api/generate/latest-draw` | `GetLatestDraw` | — |

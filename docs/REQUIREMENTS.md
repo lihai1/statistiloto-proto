@@ -70,6 +70,13 @@ This document defines the requirements for the `statistiloto-proto` contract —
 - **Response:** `ScoreFormResponse` — `heat` (double), `observed_pair_hits` (int64), `expected_pair_hits` (double), `draws` (int32), `pair_count` (int32).
 - **Requirement:** Computes an absolute "heat index" for a form: observed pair co-occurrences vs. the random expectation over the archive window (×100). `heat = observed_pair_hits / expected_pair_hits × 100`, where `expected_pair_hits = draws × C(len(form),2) × C(6,2) / C(MaxNumber,2)`. 100 means the set's pair frequency equals the random average; values above/below 100 are historically above/below expected. Descriptive only — not predictive. Forms with fewer than 2 numbers are rejected with `InvalidArgument`.
 
+### 2.7 GetLatestDraw
+- **Signature:** `rpc GetLatestDraw(GetLatestDrawRequest) returns (GetLatestDrawResponse)`
+- **REST:** `GET /api/generate/latest-draw`
+- **Request:** `GetLatestDrawRequest` — empty.
+- **Response:** `GetLatestDrawResponse` — `draw_number` (int32), `draw_date` (Timestamp, midnight UTC), `numbers` (repeated int32, six regular numbers), `strong` (int32).
+- **Requirement:** Returns the newest draw in the archive by draw date, so clients can show it and derive default date ranges from it. An empty archive returns `NotFound`.
+
 ## 3. Backward Compatibility Requirements
 
 - **Field numbers are permanent.** Never reuse or renumber an existing field number.
@@ -111,6 +118,7 @@ This document defines the requirements for the `statistiloto-proto` contract —
 - All REST mappings are defined via `google.api.http` annotations inside `lottery.proto` — never in a separate config file.
 - `HealthCheck` maps to `GET /health`.
 - `GenerateForm`, `GetStatistics`, `Analyze`, and `Simulate` map to `POST` endpoints under `/api/generate/...` with `body: "*"`.
+- `GetLatestDraw` maps to `GET /api/generate/latest-draw`.
 - `ScoreForm` maps to `POST /api/score/form` with `body: "*"`.
 - The gRPC-Gateway reverse-proxy must be run by the Go service so the same contract is exposed over REST/JSON for HTTP clients.
 - REST paths are part of the public contract; changing a path is a breaking change requiring a major version bump.
